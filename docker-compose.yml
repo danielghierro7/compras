@@ -1,0 +1,17 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: mysql_sbs
+    environment:
+      MYSQL_ROOT_PASSWORD: root  # Contraseña del usuario root
+      MYSQL_DATABASE: compras    # Base de datos que se creará
+      MYSQL_USER: compras_user   # Usuario para tu app
+      MYSQL_PASSWORD: compras_pass  # Contraseña de tu usuario
+    ports:
+      - "3307:3306"
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./initdb:/docker-entrypoint-initdb.d  # Monta scripts SQL
+
+volumes:
+  db_data:
